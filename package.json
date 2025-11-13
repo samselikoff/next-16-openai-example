@@ -4,20 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "db:push": "drizzle-kit push",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^2.0.64",
-    "@ai-sdk/rsc": "^1.0.91",
-    "@heroicons/react": "^2.2.0",
-    "@vercel/postgres": "^0.10.0",
-    "ai": "^5.0.90",
     "clsx": "^2.1.1",
     "dotenv": "^17.2.3",
-    "drizzle-orm": "^0.44.7",
     "next": "^16.0.2-canary.6",
     "openai": "^6.8.1",
     "react": "19.2.0",
