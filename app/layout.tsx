@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased flex">{children}</body>
+      <body className="antialiased max-w-6xl mx-auto">{children}</body>
     </html>
   );
 }
