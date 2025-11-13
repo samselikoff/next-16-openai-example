@@ -1,1 +1,1 @@
-# Next.js 16 AI Chatbot
+# Next.js Open AI + Server Actions example
