@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import { SaveButton } from '../SaveButton';
 import { getResponseStream } from './actions';
+import { ResponseStreamEvent } from 'openai/resources/responses/responses.mjs';
 
 export function StreamingWithSDK() {
-  const [response, setResponse] = useState('');
+  const [chunks, setChunks] = useState<ResponseStreamEvent[]>([]);
 
   return (
     <>
@@ -18,9 +19,7 @@ export function StreamingWithSDK() {
           const stream = await getResponseStream(message);
 
           for await (const chunk of stream) {
-            if (chunk.type === 'response.output_text.delta') {
-              setResponse((current) => current + chunk.delta);
-            }
+            setChunks((prev) => [...prev, chunk]);
           }
         }}
         className="flex gap-4"
@@ -39,8 +38,17 @@ export function StreamingWithSDK() {
       </form>
 
       <div className="mt-8">
-        <p>Response:</p>
-        <div>{response}</div>
+        <p>
+          All chunks (<span className="tabular-nums">{chunks.length}</span>):
+        </p>
+        <div className="mt-4 font-mono text-sm space-y-6 wrap-anywhere">
+          {chunks.map((chunk, i) => (
+            <details key={i}>
+              <summary className="font-bold">Chunk</summary>
+              <div>{JSON.stringify(chunk, null, 2)}</div>
+            </details>
+          ))}
+        </div>
       </div>
     </>
   );

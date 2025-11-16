@@ -5,7 +5,7 @@ import { SaveButton } from '../SaveButton';
 import { getResponseStream } from './actions';
 
 export function StreamingWithFetch() {
-  const [response, setResponse] = useState('');
+  const [chunks, setChunks] = useState<string[]>([]);
 
   return (
     <>
@@ -27,12 +27,7 @@ export function StreamingWithFetch() {
             if (iter.done) break;
 
             const chunk = decoder.decode(iter.value);
-            const data = chunk.split('\n')[1].replace('data: ', '');
-            const json = JSON.parse(data);
-
-            if (json.type === 'response.output_text.delta') {
-              setResponse((current) => current + json.delta);
-            }
+            setChunks((prev) => [...prev, chunk]);
           }
         }}
         className="flex gap-4"
@@ -51,8 +46,17 @@ export function StreamingWithFetch() {
       </form>
 
       <div className="mt-8">
-        <p>Response:</p>
-        <div>{response}</div>
+        <p>
+          All chunks (<span className="tabular-nums">{chunks.length}</span>):
+        </p>
+        <div className="mt-4 font-mono text-sm space-y-6 wrap-anywhere">
+          {chunks.map((chunk, i) => (
+            <details key={i}>
+              <summary className="font-bold">Chunk</summary>
+              <div>{JSON.stringify(chunk, null, 2)}</div>
+            </details>
+          ))}
+        </div>
       </div>
     </>
   );
